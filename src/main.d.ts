@@ -391,10 +391,10 @@ declare namespace jsColorEngine {
     /** A small registry of profiles by key, with optional preloading. */
     class Loader {
         constructor();
-        add(url: ProfileSource, key: string, preload?: boolean): void;
-        /** Load every profile added with `preload: true`, in parallel. */
-        loadAll(): Promise<any>;
-        /** The profile under `key`, loading it first if needed. Check `loaded`. */
+        add(url: ProfileSource, key: string, preload?: boolean): Profile;
+        /** Load every profile added with `preload: true`, in registration order. */
+        loadAll(): Promise<void>;
+        /** The profile under `key`, loading it first if needed. Rejects on missing keys or load failure. */
         get(key: string): Promise<Profile>;
         findByKey(key: string): Profile | false;
         findByURL(url: string): Profile | false;

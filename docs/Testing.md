@@ -6,7 +6,7 @@
 [Synthetic profiles](./deepdive/SyntheticProfiles.md) ·
 [LittleCMS comparison](./LcmsComparison.md)
 
-Jest is the engine gate: `npx jest` (currently 1,139 tests in 49 files;
+Jest is the engine gate: `npx jest` (currently 1,155 tests in 51 files;
 the LutBuilder tests moved out with LutBuilder).
 It is **not** a line-coverage map. The holes that have actually bitten
 this engine were combinatorial — a missing `default` above 4 channels,
@@ -18,7 +18,12 @@ the same file. Do not gate on `jest --coverage`.
 fixtures cannot reach, written with `src/encodeICC.js`. Where it can, it
 checks against a formula rather than another engine.
 
-Accuracy against another CMS is `harness/lcms-comparison/`, not Jest.
+The fixed samples in `colour_regression.tests.js` pin the engine's own 1.7.3
+output bytes across all four intents, including shadows with and without BPC.
+Investigate changes against the profile and the intended maths before updating
+a value. A new LittleCMS version alone is no reason to change these samples.
+
+Use `node harness/lcms_compat/run.js --no-md` for the wider comparison.
 Throughput is `node bench/mpx_summary.js`. This page lists **what Jest
 asserts**, and **what it does not**.
 
@@ -78,9 +83,7 @@ running.
 Before a release, in one quiet session:
 
 ```bash
-node harness/reproduce.js                 # every published number, ~30 min
-node scripts/build_bench_results.js       # renders docs/BenchResults.md from that run
-npm run release-snapshot                  # freezes it under bench/history/<version>/<machine>/
+npm run release-snapshot    # runs the full harness, renders results, tests and freezes the run
 ```
 
 `reproduce.js` writes its raw output to `harness/results/<timestamp>/`.

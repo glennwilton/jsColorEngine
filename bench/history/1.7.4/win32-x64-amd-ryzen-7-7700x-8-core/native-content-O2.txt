@@ -1,0 +1,95 @@
+==========================================================================
+ lcms2 2180 — content x cache x size sweep (MPx/s, median of 5)
+==========================================================================
+ adjacency = % of pixels equal to the previous one, i.e. what the
+ one-pixel cache inside cmsDoTransform can hit.
+
+
+ RGB  -> RGB  (matrix)   
+   content   adj%            1024K 
+   --------  -----  cache --------- 
+   noise       0.0  on        151.0 
+                    off       146.7 
+   gradient   75.0  on        159.1 
+                    off       155.1 
+   blocks16   93.8  on        155.7 
+                    off       156.3 
+   solid     100.0  on        153.4 
+                    off       161.8 
+   photo      13.2  on        161.9 
+                    off       159.1 
+
+ RGB  -> Lab             
+   content   adj%            1024K 
+   --------  -----  cache --------- 
+   noise       0.0  on         58.4 
+                    off        61.8 
+   gradient   75.0  on        127.5 
+                    off        88.1 
+   blocks16   93.8  on        157.6 
+                    off        89.2 
+   solid     100.0  on        171.8 
+                    off        90.3 
+   photo      13.2  on         65.1 
+                    off        69.7 
+
+ RGB  -> CMYK            
+   content   adj%            1024K 
+   --------  -----  cache --------- 
+   noise       0.0  on         52.5 
+                    off        55.3 
+   gradient   75.0  on        124.9 
+                    off        77.1 
+   blocks16   93.8  on        152.6 
+                    off        77.2 
+   solid     100.0  on        161.9 
+                    off        77.0 
+   photo      13.2  on         59.1 
+                    off        63.6 
+
+ CMYK -> RGB             
+   content   adj%            1024K 
+   --------  -----  cache --------- 
+   noise       0.0  on         30.2 
+                    off        31.4 
+   gradient   75.0  on         90.7 
+                    off        38.9 
+   blocks16   93.8  on        134.8 
+                    off        40.2 
+   solid     100.0  on        164.0 
+                    off        42.9 
+   photo      13.3  on         36.7 
+                    off        36.2 
+
+ CMYK -> CMYK            
+   content   adj%            1024K 
+   --------  -----  cache --------- 
+   noise       0.0  on         25.7 
+                    off        26.6 
+   gradient   75.0  on         84.6 
+                    off        33.3 
+   blocks16   93.8  on        127.6 
+                    off        33.6 
+   solid     100.0  on        157.0 
+                    off        36.0 
+   photo      13.3  on         33.0 
+                    off        32.0 
+
+ RGB  -> RGB  (softproof)
+   content   adj%            1024K 
+   --------  -----  cache --------- 
+   noise       0.0  on         49.0 
+                    off        53.1 
+   gradient   75.0  on        120.4 
+                    off        72.0 
+   blocks16   93.8  on        155.9 
+                    off        73.8 
+   solid     100.0  on        170.9 
+                    off        73.7 
+   photo      13.2  on         55.6 
+                    off        59.3 
+
+ Read it: where 'on' and 'off' agree, the cache is not engaging and the
+ figure is the transform's real throughput. Where they diverge, the gap
+ is the memo cache reacting to repetition in the input.
+

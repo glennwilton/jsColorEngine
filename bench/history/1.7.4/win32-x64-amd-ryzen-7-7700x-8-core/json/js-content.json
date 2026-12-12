@@ -1,0 +1,485 @@
+{
+  "tool": "run.js",
+  "generated": "2026-12-12T03:22:01.050Z",
+  "node": "v24.16.0",
+  "platform": "win32 x64",
+  "meta": {
+    "jsce": "1.7.4"
+  },
+  "tables": [
+    {
+      "id": "js.content.rgb-rgb-matrix.1024k",
+      "title": "RGB -> RGB  (matrix) — jsCE vs lcms-wasm, 1024K px",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "distinct": 1016892,
+          "coverX": 28.3,
+          "jsceInt": 47.1,
+          "jsceSimd": 94.2,
+          "lcmsWasm": 62.8,
+          "lcmsWasmNoCache": 63.2,
+          "ratioVsLcms": 1.5
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "distinct": 256,
+          "coverX": 0.01,
+          "jsceInt": 59.8,
+          "jsceSimd": 305.3,
+          "lcmsWasm": 65,
+          "lcmsWasmNoCache": 65.1,
+          "ratioVsLcms": 4.7
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "distinct": 4095,
+          "coverX": 0.11,
+          "jsceInt": 58.7,
+          "jsceSimd": 400.3,
+          "lcmsWasm": 66.4,
+          "lcmsWasmNoCache": 65.3,
+          "ratioVsLcms": 6.03
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "distinct": 1,
+          "coverX": 0,
+          "jsceInt": 62.4,
+          "jsceSimd": 428.5,
+          "lcmsWasm": 66.5,
+          "lcmsWasmNoCache": 64.7,
+          "ratioVsLcms": 6.45
+        },
+        {
+          "content": "photo",
+          "adjPct": 13.2,
+          "distinct": 41077,
+          "coverX": 1.14,
+          "jsceInt": 52.1,
+          "jsceSimd": 110.8,
+          "lcmsWasm": 65.7,
+          "lcmsWasmNoCache": 66,
+          "ratioVsLcms": 1.69
+        }
+      ]
+    },
+    {
+      "id": "js.content.rgb-lab.1024k",
+      "title": "RGB -> Lab — jsCE vs lcms-wasm, 1024K px",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "distinct": 1016892,
+          "coverX": 28.3,
+          "jsceInt": 47.8,
+          "jsceSimd": 94.3,
+          "lcmsWasm": 30.4,
+          "lcmsWasmNoCache": 35.9,
+          "ratioVsLcms": 3.1
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "distinct": 256,
+          "coverX": 0.01,
+          "jsceInt": 58.5,
+          "jsceSimd": 311.9,
+          "lcmsWasm": 62.3,
+          "lcmsWasmNoCache": 48.3,
+          "ratioVsLcms": 5.01
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "distinct": 4095,
+          "coverX": 0.11,
+          "jsceInt": 59.8,
+          "jsceSimd": 405.6,
+          "lcmsWasm": 74.9,
+          "lcmsWasmNoCache": 47.6,
+          "ratioVsLcms": 5.42
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "distinct": 1,
+          "coverX": 0,
+          "jsceInt": 60.9,
+          "jsceSimd": 476.7,
+          "lcmsWasm": 89.6,
+          "lcmsWasmNoCache": 47.1,
+          "ratioVsLcms": 5.32
+        },
+        {
+          "content": "photo",
+          "adjPct": 13.2,
+          "distinct": 41077,
+          "coverX": 1.14,
+          "jsceInt": 52.6,
+          "jsceSimd": 109,
+          "lcmsWasm": 33.9,
+          "lcmsWasmNoCache": 39.9,
+          "ratioVsLcms": 3.22
+        }
+      ]
+    },
+    {
+      "id": "js.content.rgb-cmyk.1024k",
+      "title": "RGB -> CMYK — jsCE vs lcms-wasm, 1024K px",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "distinct": 1016892,
+          "coverX": 28.3,
+          "jsceInt": 42.6,
+          "jsceSimd": 96,
+          "lcmsWasm": 31.1,
+          "lcmsWasmNoCache": 36,
+          "ratioVsLcms": 3.09
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "distinct": 256,
+          "coverX": 0.01,
+          "jsceInt": 52.9,
+          "jsceSimd": 305.2,
+          "lcmsWasm": 63.9,
+          "lcmsWasmNoCache": 46,
+          "ratioVsLcms": 4.78
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "distinct": 4095,
+          "coverX": 0.11,
+          "jsceInt": 50.8,
+          "jsceSimd": 396.9,
+          "lcmsWasm": 74.5,
+          "lcmsWasmNoCache": 44.5,
+          "ratioVsLcms": 5.33
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "distinct": 1,
+          "coverX": 0,
+          "jsceInt": 54,
+          "jsceSimd": 459.4,
+          "lcmsWasm": 84.3,
+          "lcmsWasmNoCache": 44.8,
+          "ratioVsLcms": 5.45
+        },
+        {
+          "content": "photo",
+          "adjPct": 13.2,
+          "distinct": 41077,
+          "coverX": 1.14,
+          "jsceInt": 47,
+          "jsceSimd": 111.4,
+          "lcmsWasm": 34,
+          "lcmsWasmNoCache": 37.1,
+          "ratioVsLcms": 3.27
+        }
+      ]
+    },
+    {
+      "id": "js.content.cmyk-rgb.1024k",
+      "title": "CMYK -> RGB — jsCE vs lcms-wasm, 1024K px",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "17x17x17x17",
+        "clutCells": 83521
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "distinct": 1048576,
+          "coverX": 12.55,
+          "jsceInt": 29.7,
+          "jsceSimd": 66.3,
+          "lcmsWasm": 21.3,
+          "lcmsWasmNoCache": 21.4,
+          "ratioVsLcms": 3.11
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "distinct": 256,
+          "coverX": 0,
+          "jsceInt": 35.1,
+          "jsceSimd": 218,
+          "lcmsWasm": 49.4,
+          "lcmsWasmNoCache": 24.7,
+          "ratioVsLcms": 4.42
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "distinct": 4096,
+          "coverX": 0.05,
+          "jsceInt": 37.5,
+          "jsceSimd": 320.5,
+          "lcmsWasm": 67.5,
+          "lcmsWasmNoCache": 24.4,
+          "ratioVsLcms": 4.75
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "distinct": 1,
+          "coverX": 0,
+          "jsceInt": 38,
+          "jsceSimd": 423.6,
+          "lcmsWasm": 89.7,
+          "lcmsWasmNoCache": 25.9,
+          "ratioVsLcms": 4.72
+        },
+        {
+          "content": "photo",
+          "adjPct": 13.3,
+          "distinct": 35074,
+          "coverX": 0.42,
+          "jsceInt": 43.5,
+          "jsceSimd": 79.8,
+          "lcmsWasm": 24.9,
+          "lcmsWasmNoCache": 23.8,
+          "ratioVsLcms": 3.21
+        }
+      ]
+    },
+    {
+      "id": "js.content.cmyk-cmyk.1024k",
+      "title": "CMYK -> CMYK — jsCE vs lcms-wasm, 1024K px",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "17x17x17x17",
+        "clutCells": 83521
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "distinct": 1048576,
+          "coverX": 12.55,
+          "jsceInt": 26.2,
+          "jsceSimd": 66.5,
+          "lcmsWasm": 18.8,
+          "lcmsWasmNoCache": 19.7,
+          "ratioVsLcms": 3.55
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "distinct": 256,
+          "coverX": 0,
+          "jsceInt": 30.5,
+          "jsceSimd": 217.9,
+          "lcmsWasm": 46.9,
+          "lcmsWasmNoCache": 23.8,
+          "ratioVsLcms": 4.65
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "distinct": 4096,
+          "coverX": 0.05,
+          "jsceInt": 31.4,
+          "jsceSimd": 320.2,
+          "lcmsWasm": 67.8,
+          "lcmsWasmNoCache": 23.6,
+          "ratioVsLcms": 4.72
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "distinct": 1,
+          "coverX": 0,
+          "jsceInt": 31.9,
+          "jsceSimd": 402.6,
+          "lcmsWasm": 83.3,
+          "lcmsWasmNoCache": 24.9,
+          "ratioVsLcms": 4.83
+        },
+        {
+          "content": "photo",
+          "adjPct": 13.3,
+          "distinct": 35074,
+          "coverX": 0.42,
+          "jsceInt": 36.4,
+          "jsceSimd": 78.5,
+          "lcmsWasm": 22.4,
+          "lcmsWasmNoCache": 23.3,
+          "ratioVsLcms": 3.51
+        }
+      ]
+    },
+    {
+      "id": "js.content.rgb-rgb-softproof.1024k",
+      "title": "RGB -> RGB  (softproof) — jsCE vs lcms-wasm, 1024K px",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "distinct": 1016892,
+          "coverX": 28.3,
+          "jsceInt": 47.6,
+          "jsceSimd": 94.7,
+          "lcmsWasm": 32.9,
+          "lcmsWasmNoCache": 34.8,
+          "ratioVsLcms": 2.88
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "distinct": 256,
+          "coverX": 0.01,
+          "jsceInt": 60,
+          "jsceSimd": 309.7,
+          "lcmsWasm": 58.4,
+          "lcmsWasmNoCache": 46.7,
+          "ratioVsLcms": 5.3
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "distinct": 4095,
+          "coverX": 0.11,
+          "jsceInt": 59.2,
+          "jsceSimd": 415.4,
+          "lcmsWasm": 74.8,
+          "lcmsWasmNoCache": 47.2,
+          "ratioVsLcms": 5.56
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "distinct": 1,
+          "coverX": 0,
+          "jsceInt": 62.2,
+          "jsceSimd": 460.8,
+          "lcmsWasm": 88.7,
+          "lcmsWasmNoCache": 47.8,
+          "ratioVsLcms": 5.19
+        },
+        {
+          "content": "photo",
+          "adjPct": 13.2,
+          "distinct": 41077,
+          "coverX": 1.14,
+          "jsceInt": 53.3,
+          "jsceSimd": 111.3,
+          "lcmsWasm": 33.9,
+          "lcmsWasmNoCache": 38.2,
+          "ratioVsLcms": 3.28
+        }
+      ]
+    }
+  ]
+}

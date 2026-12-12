@@ -194,6 +194,7 @@ Pool.prototype.start = function(){
         }
         self.host = backend.host;
 
+        self.abortStart = reject;
         var pending = self.workers;
         var failed = false;
 
@@ -202,6 +203,7 @@ Pool.prototype.start = function(){
                 var w;
                 try {
                     w = backend.spawn();
+                    self.all[index] = w;
                 } catch(e){
                     if(!failed){ failed = true; reject(e); }
                     return;
@@ -226,15 +228,20 @@ Pool.prototype.start = function(){
                 // per-batch handler would accumulate one listener per batch.
                 // Death is a pool-lifetime concern, so it belongs at spawn.
                 w.on('exit', function(code){
-                    if(code !== 0 && pools[self.key] === self) self.destroy();
+                    if(self.destroyed) return;
+                    var error = new Error('Worker exited unexpectedly (code ' + code + ')');
+                    self.destroy(error);
                 });
 
                 w.once('message', function(m){
                     if(m && m.type === 'ready'){
-                        self.all[index] = w;
+                        if(self.destroyed) return;
                         self.lutsPerWorker[index] = Object.create(null);
                         self.free.push(index);
-                        if(--pending === 0 && !failed) resolve(self);
+                        if(--pending === 0 && !failed){
+                            self.abortStart = null;
+                            resolve(self);
+                        }
                     }
                 });
                 w.once('error', function(e){
@@ -242,6 +249,9 @@ Pool.prototype.start = function(){
                 });
             })(i);
         }
+    }).catch(function(error){
+        self.destroy(error);
+        throw error;
     });
 
     return this.starting;
@@ -296,7 +306,7 @@ Pool.prototype._ensureLut = function(index, signature, payload){
     return new Promise(function(resolve, reject){
         var w = self.all[index];
         var onMsg = function(m){
-            if(!m) return;
+            if(!m || self.destroyed) return;
             if(m.type === 'lutOk' && m.signature === signature){
                 w.off('message', onMsg);
                 if(m.evicted){
@@ -480,6 +490,7 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
         });
     }
 
+    if(this.destroyed) return Promise.reject(new Error('Worker pool retired before batch started'));
     this.clearIdleTimer();
     this._refAll(true);
     this.busy = true;
@@ -498,7 +509,7 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
     return new Promise(function(resolve, reject){
         if(!tasks.length){ self.busy = false; return resolve({outputs: outputs, workersUsed: self.all.length}); }
 
-        var next = 0, done = 0, failedWith = null;
+        var next = 0, done = 0;
         // No batch-wide channel counts: every read below goes through the
         // image's own `inChannels` / `outChannels`, because alpha may differ
         // per image. (The two that used to live here were never read.)
@@ -562,21 +573,28 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
                      fragments: fragments[imageIndex]});
         }
 
+        // Once dispatch stops, unsent tasks can never count towards done.
+        // Retire this pool and reject both active and queued batches promptly.
         var finished = false;
-        function finish(){
+        function fail(error){
+            if(!finished) self.destroy(error);
+        }
+        self.abortBatch = finish;
+        function finish(error){
             // Idempotent: a worker dying, a destroy mid-batch and the last task
             // completing can all reach here, and resolving twice would hide
             // whichever arrived second.
             if(finished) return;
             finished = true;
+            self.abortBatch = null;
             self.busy = false;
             self._refAll(false);
             // Per-id cancellations are scoped to the batch that owned them —
             // otherwise cancelling 'hero.tif' today would silently skip a
             // different 'hero.tif' next week.
             self.cancelledIds = Object.create(null);
-            self.armIdleTimer();
-            if(failedWith) reject(failedWith);
+            if(!self.destroyed) self.armIdleTimer();
+            if(error) reject(error);
             else resolve({outputs: outputs, workersUsed: self.all.length,
                           cancelled: cancelled});
         }
@@ -594,12 +612,7 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
             // cleared state threw. Settle the batch instead: transformImages
             // catches and falls back to sequential, so the caller still gets
             // correct pixels.
-            if(self.destroyed){
-                failedWith = failedWith || new Error('jsColorEngine: worker pool was destroyed mid-batch');
-                finish();
-                return;
-            }
-            if(failedWith) return;
+            if(finished) return;
             if(next >= tasks.length) return;
             // Paused: park this worker rather than giving it a fragment. It is
             // fed again from releasePause().
@@ -625,6 +638,7 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
             var w = self.all[index];
 
             self._ensureLut(index, signature, payload).then(function(){
+                if(finished) return;
                 var bytes    = task.length * image.inChannels;
                 var outBytes = task.length * image.outChannels;
 
@@ -663,15 +677,14 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
                     preserveAlpha:  image.flags ? image.flags.preserveAlpha  : flags.preserveAlpha
                 }, [inBuf, outBuf]);
                 self.inFlight += 1;
-            }).catch(function(e){ failedWith = e; if(done === 0) finish(); });
+            }).catch(fail);
         }
 
         self.all.forEach(function(w, index){
             w.removeAllListeners('message');
             w.removeAllListeners('error');
             w.on('message', function(msg){
-                if(!msg) return;
-                if(self.destroyed){ finish(); return; }
+                if(!msg || finished) return;
                 // THE WORKER SAYS IT DOES NOT HAVE THIS TRANSFORM.
                 //
                 // The pool keeps a record of what it shipped to each worker,
@@ -696,9 +709,8 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
 
                 if(msg.type === 'unknownSignature'){
                     if(retried[msg.id]){
-                        failedWith = new Error('poolWorker: worker ' + index +
-                            ' still does not hold ' + msg.signature + ' after re-registering');
-                        if(++done >= tasks.length) finish();
+                        fail(new Error('poolWorker: worker ' + index +
+                            ' still does not hold ' + msg.signature + ' after re-registering'));
                         return;
                     }
                     retried[msg.id] = true;
@@ -708,8 +720,7 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
                 }
 
                 if(msg.type === 'error'){
-                    failedWith = new Error(msg.message);
-                    if(++done >= tasks.length) finish();
+                    fail(new Error(msg.message));
                     return;
                 }
                 if(msg.type !== 'done') return;
@@ -758,14 +769,16 @@ Pool.prototype._runBatch = function(tasks, images, makeOutputs, signature, paylo
             //
             // Rare by construction — the worker catches and reports JS throws,
             // so reaching here means OOM or a native crash.
-            w.on('error', function(e){ failedWith = e; self.destroy(); finish(); });
+            w.on('error', fail);
         });
 
         for(var i = 0; i < self.all.length; i++) feed(i);
     });
 };
 
-Pool.prototype.destroy = function(){
+Pool.prototype.destroy = function(error){
+    if(this.destroyed) return;
+    this.destroyed = true;
     this.clearIdleTimer();
     for(var i = 0; i < this.all.length; i++){
         var w = this.all[i];
@@ -780,8 +793,9 @@ Pool.prototype.destroy = function(){
     // Workers just died with fragments outstanding; those replies are never
     // coming. Leaving the count raised would hang every later interrupt().
     this.inFlight = 0;
-    this.destroyed = true;
     delete pools[this.key];
+    if(this.abortStart) this.abortStart(error || new Error('Worker pool destroyed during startup'));
+    if(this.abortBatch) this.abortBatch(error || new Error('Worker pool destroyed mid-batch'));
     notifyIdle();
 };
 

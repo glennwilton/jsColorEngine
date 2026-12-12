@@ -27,7 +27,9 @@ image path). The repo is deliberately
 document-heavy: the docs record the journey — measurements, design
 reasoning, and wrong turns — not just the API.
 
-**Current state (2026-11-28):** **1.7.3** adds TypeScript type definitions
+**Current state (2026-12-12)** — **1.7.4** fixes Profile reuse, worker recovery,
+the Node worker bundle and absolute intent diagnostics. Jest pins representative
+colour outputs independently of LittleCMS. **1.7.3** added TypeScript type definitions
 (`src/main.d.ts`) and cancelling a batch: `transform.cancel(id)` and
 `transform.cancelAll()` for one transform's work, `Transform.cancelAllPools()`
 for everything. **1.7.2** was an audit pass aimed at crashes and

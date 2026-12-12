@@ -1,0 +1,725 @@
+{
+  "tool": "run.js",
+  "generated": "2026-12-12T03:37:18.677Z",
+  "node": "v24.16.0",
+  "platform": "win32 x64",
+  "meta": {
+    "jsce": "1.7.4"
+  },
+  "tables": [
+    {
+      "id": "pixelCache.accuracyPath.rgb-rgb-matrix",
+      "title": "Pixel cache (BETA), accuracy path — RGB -> RGB  (matrix)",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "buildLut": false,
+        "baseline": "its own uncached run"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "noCacheMpxs",
+        "oneSlotMpxs",
+        "slots32Mpxs",
+        "hitPct32",
+        "gain32Pct"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "noCacheMpxs": 253.9,
+          "oneSlotMpxs": 253.44,
+          "slots32Mpxs": 246.84,
+          "hitPct32": 0,
+          "gain32Pct": -3
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "noCacheMpxs": 261.09,
+          "oneSlotMpxs": 259.93,
+          "slots32Mpxs": 260.37,
+          "hitPct32": 0,
+          "gain32Pct": 0
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "noCacheMpxs": 270.06,
+          "oneSlotMpxs": 272.81,
+          "slots32Mpxs": 271.51,
+          "hitPct32": 0,
+          "gain32Pct": 1
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "noCacheMpxs": 277.9,
+          "oneSlotMpxs": 276.14,
+          "slots32Mpxs": 273.63,
+          "hitPct32": 0,
+          "gain32Pct": -2
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "noCacheMpxs": 262.45,
+          "oneSlotMpxs": 270.73,
+          "slots32Mpxs": 267.4,
+          "hitPct32": 0,
+          "gain32Pct": 2
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.accuracyPath.rgb-lab",
+      "title": "Pixel cache (BETA), accuracy path — RGB -> Lab",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "buildLut": false,
+        "baseline": "its own uncached run"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "noCacheMpxs",
+        "oneSlotMpxs",
+        "slots32Mpxs",
+        "hitPct32",
+        "gain32Pct"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "noCacheMpxs": 7.69,
+          "oneSlotMpxs": 6.39,
+          "slots32Mpxs": 6.19,
+          "hitPct32": 0,
+          "gain32Pct": -20
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "noCacheMpxs": 8.47,
+          "oneSlotMpxs": 16.16,
+          "slots32Mpxs": 15.63,
+          "hitPct32": 75,
+          "gain32Pct": 85
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "noCacheMpxs": 8.46,
+          "oneSlotMpxs": 25.81,
+          "slots32Mpxs": 23.54,
+          "hitPct32": 94.4,
+          "gain32Pct": 178
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "noCacheMpxs": 8.4,
+          "oneSlotMpxs": 32.93,
+          "slots32Mpxs": 29.32,
+          "hitPct32": 100,
+          "gain32Pct": 249
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "noCacheMpxs": 7.79,
+          "oneSlotMpxs": 7.04,
+          "slots32Mpxs": 8.18,
+          "hitPct32": 32.8,
+          "gain32Pct": 5
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.accuracyPath.rgb-cmyk",
+      "title": "Pixel cache (BETA), accuracy path — RGB -> CMYK",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "buildLut": false,
+        "baseline": "its own uncached run"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "noCacheMpxs",
+        "oneSlotMpxs",
+        "slots32Mpxs",
+        "hitPct32",
+        "gain32Pct"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "noCacheMpxs": 4.5,
+          "oneSlotMpxs": 3.9,
+          "slots32Mpxs": 3.78,
+          "hitPct32": 0,
+          "gain32Pct": -16
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "noCacheMpxs": 4.96,
+          "oneSlotMpxs": 11.29,
+          "slots32Mpxs": 10.6,
+          "hitPct32": 75,
+          "gain32Pct": 113
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "noCacheMpxs": 5.03,
+          "oneSlotMpxs": 20.54,
+          "slots32Mpxs": 19.52,
+          "hitPct32": 94.4,
+          "gain32Pct": 288
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "noCacheMpxs": 5.07,
+          "oneSlotMpxs": 27.89,
+          "slots32Mpxs": 27.81,
+          "hitPct32": 100,
+          "gain32Pct": 448
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "noCacheMpxs": 4.98,
+          "oneSlotMpxs": 4.62,
+          "slots32Mpxs": 5.61,
+          "hitPct32": 32.8,
+          "gain32Pct": 13
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.accuracyPath.cmyk-rgb",
+      "title": "Pixel cache (BETA), accuracy path — CMYK -> RGB",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "buildLut": false,
+        "baseline": "its own uncached run"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "noCacheMpxs",
+        "oneSlotMpxs",
+        "slots32Mpxs",
+        "hitPct32",
+        "gain32Pct"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "noCacheMpxs": 5.8,
+          "oneSlotMpxs": 4.85,
+          "slots32Mpxs": 4.72,
+          "hitPct32": 0,
+          "gain32Pct": -19
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "noCacheMpxs": 6.96,
+          "oneSlotMpxs": 14.15,
+          "slots32Mpxs": 12.94,
+          "hitPct32": 75,
+          "gain32Pct": 86
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "noCacheMpxs": 6.98,
+          "oneSlotMpxs": 23.05,
+          "slots32Mpxs": 21.31,
+          "hitPct32": 94.4,
+          "gain32Pct": 205
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "noCacheMpxs": 6.92,
+          "oneSlotMpxs": 30.31,
+          "slots32Mpxs": 27.43,
+          "hitPct32": 100,
+          "gain32Pct": 296
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "noCacheMpxs": 6.36,
+          "oneSlotMpxs": 5.59,
+          "slots32Mpxs": 6.49,
+          "hitPct32": 31.4,
+          "gain32Pct": 2
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.accuracyPath.cmyk-cmyk",
+      "title": "Pixel cache (BETA), accuracy path — CMYK -> CMYK",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "buildLut": false,
+        "baseline": "its own uncached run"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "noCacheMpxs",
+        "oneSlotMpxs",
+        "slots32Mpxs",
+        "hitPct32",
+        "gain32Pct"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "noCacheMpxs": 5.23,
+          "oneSlotMpxs": 4.4,
+          "slots32Mpxs": 4.31,
+          "hitPct32": 0,
+          "gain32Pct": -18
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "noCacheMpxs": 6.5,
+          "oneSlotMpxs": 13.11,
+          "slots32Mpxs": 12.43,
+          "hitPct32": 75,
+          "gain32Pct": 91
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "noCacheMpxs": 6.56,
+          "oneSlotMpxs": 21.29,
+          "slots32Mpxs": 20.4,
+          "hitPct32": 94.4,
+          "gain32Pct": 211
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "noCacheMpxs": 6.83,
+          "oneSlotMpxs": 28.9,
+          "slots32Mpxs": 26.02,
+          "hitPct32": 100,
+          "gain32Pct": 281
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "noCacheMpxs": 6.05,
+          "oneSlotMpxs": 5.27,
+          "slots32Mpxs": 6.12,
+          "hitPct32": 31.4,
+          "gain32Pct": 1
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.accuracyPath.rgb-rgb-softproof",
+      "title": "Pixel cache (BETA), accuracy path — RGB -> RGB  (softproof)",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "buildLut": false,
+        "baseline": "its own uncached run"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "noCacheMpxs",
+        "oneSlotMpxs",
+        "slots32Mpxs",
+        "hitPct32",
+        "gain32Pct"
+      ],
+      "rows": [
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "noCacheMpxs": 2.82,
+          "oneSlotMpxs": 2.53,
+          "slots32Mpxs": 2.42,
+          "hitPct32": 0,
+          "gain32Pct": -14
+        },
+        {
+          "content": "gradient",
+          "adjPct": 75,
+          "noCacheMpxs": 3.26,
+          "oneSlotMpxs": 8.78,
+          "slots32Mpxs": 8.4,
+          "hitPct32": 75,
+          "gain32Pct": 158
+        },
+        {
+          "content": "blocks16",
+          "adjPct": 93.8,
+          "noCacheMpxs": 3.2,
+          "oneSlotMpxs": 18.53,
+          "slots32Mpxs": 18.02,
+          "hitPct32": 94.4,
+          "gain32Pct": 463
+        },
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "noCacheMpxs": 3.36,
+          "oneSlotMpxs": 32.46,
+          "slots32Mpxs": 29.84,
+          "hitPct32": 100,
+          "gain32Pct": 789
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "noCacheMpxs": 3.13,
+          "oneSlotMpxs": 2.93,
+          "slots32Mpxs": 3.64,
+          "hitPct32": 32.8,
+          "gain32Pct": 16
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.inKernel.rgb-rgb-matrix",
+      "title": "Pixel cache, in-kernel WASM — RGB -> RGB  (matrix)",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "lutMode": "int-wasm-simd",
+        "hints": "0 vs auto",
+        "baseline": "its own uncached image path"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "offMpxs",
+        "autoMpxs",
+        "autoOverOff",
+        "cache"
+      ],
+      "rows": [
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "offMpxs": 178.4,
+          "autoMpxs": 459.4,
+          "autoOverOff": 2.58,
+          "cache": 1
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "offMpxs": 112.7,
+          "autoMpxs": 106.2,
+          "autoOverOff": 0.94,
+          "cache": 1
+        },
+        {
+          "content": "photo with 5% noise added",
+          "adjPct": 0,
+          "offMpxs": 98.7,
+          "autoMpxs": 90.1,
+          "autoOverOff": 0.91,
+          "cache": 1
+        },
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "offMpxs": 89.2,
+          "autoMpxs": 89,
+          "autoOverOff": 1,
+          "cache": 1
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.inKernel.rgb-lab",
+      "title": "Pixel cache, in-kernel WASM — RGB -> Lab",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "lutMode": "int-wasm-simd",
+        "hints": "0 vs auto",
+        "baseline": "its own uncached image path"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "offMpxs",
+        "autoMpxs",
+        "autoOverOff",
+        "cache"
+      ],
+      "rows": [
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "offMpxs": 188.2,
+          "autoMpxs": 488.5,
+          "autoOverOff": 2.6,
+          "cache": 1
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "offMpxs": 112.7,
+          "autoMpxs": 105.4,
+          "autoOverOff": 0.94,
+          "cache": 1
+        },
+        {
+          "content": "photo with 5% noise added",
+          "adjPct": 0,
+          "offMpxs": 90,
+          "autoMpxs": 90,
+          "autoOverOff": 1,
+          "cache": 1
+        },
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "offMpxs": 89.2,
+          "autoMpxs": 88.1,
+          "autoOverOff": 0.99,
+          "cache": 1
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.inKernel.rgb-cmyk",
+      "title": "Pixel cache, in-kernel WASM — RGB -> CMYK",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "lutMode": "int-wasm-simd",
+        "hints": "0 vs auto",
+        "baseline": "its own uncached image path"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "offMpxs",
+        "autoMpxs",
+        "autoOverOff",
+        "cache"
+      ],
+      "rows": [
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "offMpxs": 172,
+          "autoMpxs": 404.1,
+          "autoOverOff": 2.35,
+          "cache": 1
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "offMpxs": 117.5,
+          "autoMpxs": 110.9,
+          "autoOverOff": 0.94,
+          "cache": 1
+        },
+        {
+          "content": "photo with 5% noise added",
+          "adjPct": 0,
+          "offMpxs": 99.9,
+          "autoMpxs": 97.5,
+          "autoOverOff": 0.98,
+          "cache": 1
+        },
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "offMpxs": 97.7,
+          "autoMpxs": 95.3,
+          "autoOverOff": 0.97,
+          "cache": 1
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.inKernel.cmyk-rgb",
+      "title": "Pixel cache, in-kernel WASM — CMYK -> RGB",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "lutMode": "int-wasm-simd",
+        "hints": "0 vs auto",
+        "baseline": "its own uncached image path"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "offMpxs",
+        "autoMpxs",
+        "autoOverOff",
+        "cache"
+      ],
+      "rows": [
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "offMpxs": 106,
+          "autoMpxs": 473.4,
+          "autoOverOff": 4.46,
+          "cache": 1
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "offMpxs": 82.6,
+          "autoMpxs": 81.6,
+          "autoOverOff": 0.99,
+          "cache": 1
+        },
+        {
+          "content": "photo with 5% noise added",
+          "adjPct": 0,
+          "offMpxs": 71.9,
+          "autoMpxs": 70.6,
+          "autoOverOff": 0.98,
+          "cache": 1
+        },
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "offMpxs": 69.9,
+          "autoMpxs": 67.2,
+          "autoOverOff": 0.96,
+          "cache": 1
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.inKernel.cmyk-cmyk",
+      "title": "Pixel cache, in-kernel WASM — CMYK -> CMYK",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "lutMode": "int-wasm-simd",
+        "hints": "0 vs auto",
+        "baseline": "its own uncached image path"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "offMpxs",
+        "autoMpxs",
+        "autoOverOff",
+        "cache"
+      ],
+      "rows": [
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "offMpxs": 100.8,
+          "autoMpxs": 379.8,
+          "autoOverOff": 3.77,
+          "cache": 1
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "offMpxs": 79.8,
+          "autoMpxs": 78.8,
+          "autoOverOff": 0.99,
+          "cache": 1
+        },
+        {
+          "content": "photo with 5% noise added",
+          "adjPct": 0,
+          "offMpxs": 68.7,
+          "autoMpxs": 68.3,
+          "autoOverOff": 0.99,
+          "cache": 1
+        },
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "offMpxs": 67.3,
+          "autoMpxs": 63.7,
+          "autoOverOff": 0.95,
+          "cache": 1
+        }
+      ]
+    },
+    {
+      "id": "pixelCache.inKernel.rgb-rgb-softproof",
+      "title": "Pixel cache, in-kernel WASM — RGB -> RGB  (softproof)",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 262144,
+        "lutMode": "int-wasm-simd",
+        "hints": "0 vs auto",
+        "baseline": "its own uncached image path"
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "offMpxs",
+        "autoMpxs",
+        "autoOverOff",
+        "cache"
+      ],
+      "rows": [
+        {
+          "content": "solid",
+          "adjPct": 100,
+          "offMpxs": 187,
+          "autoMpxs": 502.1,
+          "autoOverOff": 2.68,
+          "cache": 1
+        },
+        {
+          "content": "photo",
+          "adjPct": 8.6,
+          "offMpxs": 112.4,
+          "autoMpxs": 107.2,
+          "autoOverOff": 0.95,
+          "cache": 1
+        },
+        {
+          "content": "photo with 5% noise added",
+          "adjPct": 0,
+          "offMpxs": 89.5,
+          "autoMpxs": 89.8,
+          "autoOverOff": 1,
+          "cache": 1
+        },
+        {
+          "content": "noise",
+          "adjPct": 0,
+          "offMpxs": 89.2,
+          "autoMpxs": 87.2,
+          "autoOverOff": 0.98,
+          "cache": 1
+        }
+      ]
+    }
+  ]
+}

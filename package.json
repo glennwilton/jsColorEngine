@@ -1,7 +1,7 @@
 {
   "name": "jscolorengine",
-  "version": "1.7.3",
-  "description": "Fast ICC colour engine for JavaScript. WASM-SIMD LUT kernels (~80–120 MPx/s on photographs) and a fused matrix-shaper kernel (~330 MPx/s) on one core, plus a worker pool for batches of images. Accurate to within 1 LSB of LittleCMS, and 3.1–3.6x faster than lcms-wasm. Full f64 accuracy pipeline, portable LUT JSON, TIFF visual editing. ICC v2/v4, all intents, BPC, N-channel 5–6CLR WASM, pixel cache, soft-proof, prepress, zero native deps, browser + Node.",
+  "version": "1.7.4",
+  "description": "Fast ICC colour engine for JavaScript. WASM-SIMD LUT kernels (~80–120 MPx/s on photographs) and a fused matrix-shaper kernel (~330 MPx/s) on one core, plus a worker pool for batches of images. Within 1 LSB on four tested image workflows against LittleCMS, and 3.1–3.6x faster than lcms-wasm. Full f64 accuracy pipeline, portable LUT JSON, TIFF visual editing. ICC v2/v4, all intents, BPC, N-channel 5–6CLR WASM, pixel cache, soft-proof, prepress, zero native deps, browser + Node.",
   "author": "Glenn Wilton <support@o2creative.co.nz>",
   "main": "src/main.js",
   "types": "src/main.d.ts",
@@ -27,9 +27,9 @@
   "scripts": {
     "dev": "esbuild src/main.js --bundle --platform=node --format=cjs --sourcemap --outfile=dev/jsColorEngine.js",
     "watch": "esbuild src/main.js --bundle --platform=node --format=cjs --sourcemap --outfile=dev/jsColorEngine.js --watch",
-    "build": "esbuild src/main.js --bundle --platform=node --format=cjs --minify --outfile=build/jsColorEngine.js",
+    "build": "esbuild src/main.js --bundle --platform=node --format=cjs --minify --outfile=build/jsColorEngine.js && esbuild src/poolWorker.js --bundle --platform=node --format=cjs --minify --outfile=build/poolWorker.js",
     "prepublishOnly": "node scripts/check_release_snapshot.js",
-    "publish": "node scripts/check_release_snapshot.js && npm run browser && npm run build",
+    "publish": "node scripts/check_release_snapshot.js && npm run browser && npm run build && node scripts/check_node_bundle.js",
     "release-snapshot": "node scripts/release_snapshot.js",
     "bench-compare": "node scripts/bench_compare.js",
     "bench-pin": "node scripts/pin_baseline.js",

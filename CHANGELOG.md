@@ -9,6 +9,26 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [1.7.4] — 2026-12-12
+
+### Fixed
+
+- Reloading a Profile clears the previous profile's tables, curves, metadata
+  and identity while preserving caller settings. Old LUTs could silently
+  change colours when switching to a matrix profile.
+- Worker failures settle active and queued batches. Sequential recovery
+  retries unfinished images and preserves completed results without repeating
+  callbacks. `requireWorkers: true` propagates startup and execution errors.
+- The standalone Node bundle ships with its worker. Keep both files together.
+- `chainInfo()` reports absolute intent correctly.
+
+### Tests and documentation
+
+- Pinned representative 1.7.3 output colours independently of LittleCMS,
+  including black-point compensation and all four intents.
+- Clarified the Loader contract and separated the four image workflows
+  from the expanded float accuracy comparison.
+
 ## [1.7.3] — 2026-11-28
 
 TypeScript type definitions, and cancelling a batch. No conversion result changes.

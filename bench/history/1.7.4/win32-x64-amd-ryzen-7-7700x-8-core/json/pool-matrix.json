@@ -1,0 +1,794 @@
+{
+  "tool": "harness/multicore_matrix/run.js",
+  "generated": "2026-12-12T03:36:49.667Z",
+  "node": "v24.16.0",
+  "platform": "win32 x64",
+  "meta": {
+    "jsce": "1.7.4",
+    "pixels": 4194304,
+    "runs": 5,
+    "maxWorkers": 8,
+    "isolated": true,
+    "workflow": "sRGB -> GRACoL2006, int8, LUT"
+  },
+  "tables": [
+    {
+      "id": "pool.peak",
+      "title": "Worker pool — peak speedup vs sequential, by kernel and content",
+      "units": "x",
+      "meta": {
+        "pixels": 4194304,
+        "maxWorkers": 8
+      },
+      "columns": [
+        "kernel",
+        "content",
+        "sequentialMpxs",
+        "peakSpeedup",
+        "atWorkers",
+        "peakMpxs",
+        "efficiencyPct",
+        "exact"
+      ],
+      "rows": [
+        {
+          "kernel": "int",
+          "content": "solid",
+          "sequentialMpxs": 57.2,
+          "peakSpeedup": 5.93,
+          "atWorkers": 8,
+          "peakMpxs": 339,
+          "efficiencyPct": 74,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "sequentialMpxs": 45.2,
+          "peakSpeedup": 6.08,
+          "atWorkers": 7,
+          "peakMpxs": 274.9,
+          "efficiencyPct": 87,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "sequentialMpxs": 49.3,
+          "peakSpeedup": 6.2,
+          "atWorkers": 7,
+          "peakMpxs": 305.4,
+          "efficiencyPct": 89,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "sequentialMpxs": 305,
+          "peakSpeedup": 3.41,
+          "atWorkers": 6,
+          "peakMpxs": 1039,
+          "efficiencyPct": 57,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "sequentialMpxs": 59.4,
+          "peakSpeedup": 5.33,
+          "atWorkers": 7,
+          "peakMpxs": 317,
+          "efficiencyPct": 76,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "sequentialMpxs": 70.5,
+          "peakSpeedup": 5.24,
+          "atWorkers": 7,
+          "peakMpxs": 369.4,
+          "efficiencyPct": 75,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "sequentialMpxs": 468.8,
+          "peakSpeedup": 2.62,
+          "atWorkers": 6,
+          "peakMpxs": 1230,
+          "efficiencyPct": 44,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "sequentialMpxs": 98.9,
+          "peakSpeedup": 5.09,
+          "atWorkers": 8,
+          "peakMpxs": 503.2,
+          "efficiencyPct": 64,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "sequentialMpxs": 115.8,
+          "peakSpeedup": 4.72,
+          "atWorkers": 7,
+          "peakMpxs": 546.4,
+          "efficiencyPct": 67,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "pool.scaling",
+      "title": "Worker pool — every worker count",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 4194304
+      },
+      "columns": [
+        "kernel",
+        "content",
+        "workers",
+        "mpxs",
+        "speedup",
+        "efficiencyPct",
+        "exact"
+      ],
+      "rows": [
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 1,
+          "mpxs": 52.3,
+          "speedup": 0.91,
+          "efficiencyPct": 91,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 2,
+          "mpxs": 103.2,
+          "speedup": 1.8,
+          "efficiencyPct": 90,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 3,
+          "mpxs": 151,
+          "speedup": 2.64,
+          "efficiencyPct": 88,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 4,
+          "mpxs": 198.3,
+          "speedup": 3.47,
+          "efficiencyPct": 87,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 5,
+          "mpxs": 234.7,
+          "speedup": 4.1,
+          "efficiencyPct": 82,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 6,
+          "mpxs": 265,
+          "speedup": 4.63,
+          "efficiencyPct": 77,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 7,
+          "mpxs": 269.7,
+          "speedup": 4.71,
+          "efficiencyPct": 67,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "solid",
+          "workers": 8,
+          "mpxs": 339,
+          "speedup": 5.93,
+          "efficiencyPct": 74,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 1,
+          "mpxs": 43.5,
+          "speedup": 0.96,
+          "efficiencyPct": 96,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 2,
+          "mpxs": 83.5,
+          "speedup": 1.85,
+          "efficiencyPct": 92,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 3,
+          "mpxs": 120,
+          "speedup": 2.66,
+          "efficiencyPct": 89,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 4,
+          "mpxs": 167.9,
+          "speedup": 3.71,
+          "efficiencyPct": 93,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 5,
+          "mpxs": 219.5,
+          "speedup": 4.86,
+          "efficiencyPct": 97,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 6,
+          "mpxs": 248.8,
+          "speedup": 5.5,
+          "efficiencyPct": 92,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 7,
+          "mpxs": 274.9,
+          "speedup": 6.08,
+          "efficiencyPct": 87,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "noise",
+          "workers": 8,
+          "mpxs": 272.1,
+          "speedup": 6.02,
+          "efficiencyPct": 75,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 1,
+          "mpxs": 46.8,
+          "speedup": 0.95,
+          "efficiencyPct": 95,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 2,
+          "mpxs": 83.1,
+          "speedup": 1.69,
+          "efficiencyPct": 84,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 3,
+          "mpxs": 143.8,
+          "speedup": 2.92,
+          "efficiencyPct": 97,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 4,
+          "mpxs": 199.1,
+          "speedup": 4.04,
+          "efficiencyPct": 101,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 5,
+          "mpxs": 228.4,
+          "speedup": 4.64,
+          "efficiencyPct": 93,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 6,
+          "mpxs": 271.8,
+          "speedup": 5.52,
+          "efficiencyPct": 92,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 7,
+          "mpxs": 305.4,
+          "speedup": 6.2,
+          "efficiencyPct": 89,
+          "exact": true
+        },
+        {
+          "kernel": "int",
+          "content": "photo",
+          "workers": 8,
+          "mpxs": 283.5,
+          "speedup": 5.76,
+          "efficiencyPct": 72,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 1,
+          "mpxs": 241.4,
+          "speedup": 0.79,
+          "efficiencyPct": 79,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 2,
+          "mpxs": 473.5,
+          "speedup": 1.55,
+          "efficiencyPct": 78,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 3,
+          "mpxs": 671.1,
+          "speedup": 2.2,
+          "efficiencyPct": 73,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 4,
+          "mpxs": 835,
+          "speedup": 2.74,
+          "efficiencyPct": 68,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 5,
+          "mpxs": 840.4,
+          "speedup": 2.76,
+          "efficiencyPct": 55,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 6,
+          "mpxs": 1039,
+          "speedup": 3.41,
+          "efficiencyPct": 57,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 7,
+          "mpxs": 818.9,
+          "speedup": 2.68,
+          "efficiencyPct": 38,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "solid",
+          "workers": 8,
+          "mpxs": 854.4,
+          "speedup": 2.8,
+          "efficiencyPct": 35,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 1,
+          "mpxs": 54.4,
+          "speedup": 0.92,
+          "efficiencyPct": 92,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 2,
+          "mpxs": 109.4,
+          "speedup": 1.84,
+          "efficiencyPct": 92,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 3,
+          "mpxs": 157.3,
+          "speedup": 2.65,
+          "efficiencyPct": 88,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 4,
+          "mpxs": 209.3,
+          "speedup": 3.52,
+          "efficiencyPct": 88,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 5,
+          "mpxs": 244.7,
+          "speedup": 4.12,
+          "efficiencyPct": 82,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 6,
+          "mpxs": 281.6,
+          "speedup": 4.74,
+          "efficiencyPct": 79,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 7,
+          "mpxs": 317,
+          "speedup": 5.33,
+          "efficiencyPct": 76,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "noise",
+          "workers": 8,
+          "mpxs": 316.5,
+          "speedup": 5.33,
+          "efficiencyPct": 67,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 1,
+          "mpxs": 65.9,
+          "speedup": 0.93,
+          "efficiencyPct": 93,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 2,
+          "mpxs": 129.2,
+          "speedup": 1.83,
+          "efficiencyPct": 92,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 3,
+          "mpxs": 187.2,
+          "speedup": 2.65,
+          "efficiencyPct": 88,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 4,
+          "mpxs": 240,
+          "speedup": 3.4,
+          "efficiencyPct": 85,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 5,
+          "mpxs": 285.4,
+          "speedup": 4.05,
+          "efficiencyPct": 81,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 6,
+          "mpxs": 346,
+          "speedup": 4.91,
+          "efficiencyPct": 82,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 7,
+          "mpxs": 369.4,
+          "speedup": 5.24,
+          "efficiencyPct": 75,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-scalar",
+          "content": "photo",
+          "workers": 8,
+          "mpxs": 342.8,
+          "speedup": 4.86,
+          "efficiencyPct": 61,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 1,
+          "mpxs": 378.2,
+          "speedup": 0.81,
+          "efficiencyPct": 81,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 2,
+          "mpxs": 692.3,
+          "speedup": 1.48,
+          "efficiencyPct": 74,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 3,
+          "mpxs": 949.9,
+          "speedup": 2.03,
+          "efficiencyPct": 68,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 4,
+          "mpxs": 1164.5,
+          "speedup": 2.48,
+          "efficiencyPct": 62,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 5,
+          "mpxs": 1040,
+          "speedup": 2.22,
+          "efficiencyPct": 44,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 6,
+          "mpxs": 1230,
+          "speedup": 2.62,
+          "efficiencyPct": 44,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 7,
+          "mpxs": 998.3,
+          "speedup": 2.13,
+          "efficiencyPct": 30,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "solid",
+          "workers": 8,
+          "mpxs": 1058.5,
+          "speedup": 2.26,
+          "efficiencyPct": 28,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 1,
+          "mpxs": 91.2,
+          "speedup": 0.92,
+          "efficiencyPct": 92,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 2,
+          "mpxs": 177.9,
+          "speedup": 1.8,
+          "efficiencyPct": 90,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 3,
+          "mpxs": 256.3,
+          "speedup": 2.59,
+          "efficiencyPct": 86,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 4,
+          "mpxs": 338.7,
+          "speedup": 3.43,
+          "efficiencyPct": 86,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 5,
+          "mpxs": 405.5,
+          "speedup": 4.1,
+          "efficiencyPct": 82,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 6,
+          "mpxs": 449.9,
+          "speedup": 4.55,
+          "efficiencyPct": 76,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 7,
+          "mpxs": 465.2,
+          "speedup": 4.71,
+          "efficiencyPct": 67,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "noise",
+          "workers": 8,
+          "mpxs": 503.2,
+          "speedup": 5.09,
+          "efficiencyPct": 64,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 1,
+          "mpxs": 105.8,
+          "speedup": 0.91,
+          "efficiencyPct": 91,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 2,
+          "mpxs": 205.2,
+          "speedup": 1.77,
+          "efficiencyPct": 89,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 3,
+          "mpxs": 291.2,
+          "speedup": 2.51,
+          "efficiencyPct": 84,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 4,
+          "mpxs": 385.2,
+          "speedup": 3.33,
+          "efficiencyPct": 83,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 5,
+          "mpxs": 432.7,
+          "speedup": 3.74,
+          "efficiencyPct": 75,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 6,
+          "mpxs": 514.2,
+          "speedup": 4.44,
+          "efficiencyPct": 74,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 7,
+          "mpxs": 546.4,
+          "speedup": 4.72,
+          "efficiencyPct": 67,
+          "exact": true
+        },
+        {
+          "kernel": "int-wasm-simd",
+          "content": "photo",
+          "workers": 8,
+          "mpxs": 537.9,
+          "speedup": 4.64,
+          "efficiencyPct": 58,
+          "exact": true
+        }
+      ]
+    }
+  ]
+}

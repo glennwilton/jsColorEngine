@@ -1,7 +1,7 @@
 # jsColorEngine
 
-**The fastest ICC colour engine in JavaScript — and accurate to within
-1 LSB of LittleCMS.** 100 % native JS, zero dependencies, optional WASM
+**The fastest ICC colour engine in JavaScript — within 1 LSB of LittleCMS
+on four tested image workflows.** 100 % native JS, zero dependencies, optional WASM
 for the hot path.
 
 <sub>*Fastest*: measured single-threaded against
@@ -23,9 +23,10 @@ Live benchmark and demo of samples here **<https://www.o2creative.co.nz/jscolore
   stages; ΔE76 / ΔE2000; spectral and illuminant maths. See
   [Features at a glance](#features-at-a-glance).
 
-- **Checked against LittleCMS 2.20.** 330 profile pairs and 1,650 conversions
-  across 83 profiles, on 9.6 million in-gamut colours: **1,635 conversions are
-  within 1 LSB at 8 bits**, and the worst is 2.1 LSB near black. Run it on your own
+- **Checked against LittleCMS 2.20.** The expanded float comparison spans
+  1,650 conversions across 83 profiles. Lab differs by at most 0.31 ΔE76.
+  Other outputs are **within 1 LSB at 8 bits in 1,220 of 1,235 conversions**,
+  with a maximum of 2.1 LSB near black. Run it on your own
   profiles with the [harness](https://github.com/glennwilton/jsColorEngine-harness).
 - **Accurate.** Image-path LUT within **1 LSB of LittleCMS** on 100 %
   of samples. **LUT-free** (`buildLut: false`) walks the full f64
@@ -354,6 +355,10 @@ setups —
 [#3](https://github.com/glennwilton/jsColorEngine/issues/3).
 
 ---
+
+If you deploy the standalone Node bundle, keep `build/poolWorker.js` beside
+`build/jsColorEngine.js` for multicore conversions. Normal npm imports
+resolve the worker automatically.
 
 ### Upgrading — pinning an earlier release's defaults
 
@@ -754,46 +759,20 @@ only pays decode cost — runtime is identical.
 
 ## Accuracy
 
-> **TL;DR:** the float pipeline matches LittleCMS to **≤ 0.06 ΔE76 on
-> Lab outputs, ≤ 1.24 LSB on 8-bit RGB, ≤ 0.04 % ink on CMYK** across
-> 130 reference files (~580 k in-gamut samples) measured against an
-> lcms2 2.16 full-f64 oracle. The image-path LUT quantises that math
-> to **within 1 LSB on 100 % of samples (max 1 LSB)** vs lcms-wasm's
-> default pipeline. All named
-> reference colours (white, black, primaries, mid-greys, skin tone,
-> paper white, rich black) match exactly or within 1 LSB. Residual
-> drift is well below visible threshold across both paths and the
-> remaining outliers are documented and explained — see
-> [`docs/deepdive/Accuracy.md`](./docs/deepdive/Accuracy.md) for the
-> full methodology, headline numbers, the divergences we found and
-> corrected, and the philosophy that keeps jsColorEngine an
-> independent engine rather than an lcms reimplementation.
+### 1. Float pipeline vs LittleCMS
 
-jsColorEngine has **two accuracy paths** and a separate validation
-harness for each:
+The [expanded comparison](./docs/deepdive/Accuracy.md#latest-run-171-littlecms-220)
+covers 1,650 conversions on in-gamut samples. The maximum Lab difference
+is **0.31 ΔE76**. Of 1,235 conversions to other spaces, 1,220 stay within
+**1 LSB at 8 bits**. The exceptions are Adobe RGB and its compact equivalent
+(1.24 LSB), and DCI-P3 near black (2.1 LSB). The comparison excludes 20
+cases from a probe profile where LittleCMS chooses MPE tags that this
+engine deliberately skips.
 
-### 1. Float pipeline vs lcms native f64 (`harness/lcms_compat/`)
-
-The "is the underlying math right?" question. Measured against a
-committed reference oracle of 150 CGATS `.it8` files generated from
-LittleCMS 2.16's full f64 float pipeline (`TYPE_*_DBL`). 130 files
-pass, 20 SKIP (lcms-internal XYZ-identity working profiles —
-[v1.5 follow-up](./docs/Roadmap.md)), 0 ERROR. Worst-case in-gamut
-error per output type:
-
-| Output type   | Worst case | Unit       | Verdict |
-|---|---:|---|---|
-| Lab           | **0.06**   | ΔE76       | 16× below the ΔE 1.0 visibility threshold |
-| RGB → RGB     | **1.24**   | LSB at u8  | invisible at 8-bit display precision |
-| CMYK ink      | **0.04 %** | ink        | well below dot-gain measurement noise |
-| 2C spot       | **2.88e-4**| fraction   | noise floor — basically zero |
-
-`node harness/lcms_compat/run.js` reproduces this in ~1.3 s on a
-current laptop. Per-pixel triage for any divergence is in
-`harness/lcms_compat/probe-pixel.js`. Full writeup, including the
-`* → ISOcoated_v2_grey1c_bas.ICC` Perceptual outlier that turned out
-to be jsColorEngine forcing BPC and is now fixed, is in
-[`docs/deepdive/Accuracy.md`](./docs/deepdive/Accuracy.md).
+Run `node harness/lcms_compat/run.js --no-md` with the
+[comparison harness](https://github.com/glennwilton/jsColorEngine-harness).
+Jest also checks [fixed engine outputs](./__tests__/colour_regression.tests.js)
+independently of LittleCMS.
 
 ### 2. Image-path LUT vs lcms-wasm (`harness/lcms-comparison/`)
 

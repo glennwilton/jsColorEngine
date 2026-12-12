@@ -68,10 +68,8 @@ LittleCMS, and the large majority are bit-identical. On named reference
 colours — paper white, solid black, rich black, 100 % C/M/Y, 50 % grey,
 skin tone, sky — agreement is exact.
 
-**Float pipeline vs an lcms native f64 oracle**: worst case 0.06 ΔE76 in
-Lab, 1.24 LSB in 8-bit RGB, 0.04 % ink in CMYK, across 130 reference
-files and ~580 k samples.
-[Accuracy deep dive](./deepdive/Accuracy.md).
+The expanded [float comparison](../README.md#accuracy) covers 1,650 conversions.
+Its results are separate from the four image workflows above.
 
 **jsCE is a faithful peer of the C implementation, not an approximation
 of it.** Nothing in the speed section below is bought with accuracy.

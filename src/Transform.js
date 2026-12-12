@@ -3036,6 +3036,8 @@
                 }
             };
 
+            // Keep the same buffers already delivered to onImage on a late failure.
+            var poolOutputs;
             var runSequential = function(){
                 var cancelledImages = images.map(function(){ return false; });
                 var out = images.map(function(img, i){
@@ -3044,6 +3046,10 @@
                     // code that can run in between is the caller's own
                     // onImage callback — but a cancel made there is real, and
                     // the batch API must behave the same on either path.
+                    if(imageInfo[i]){
+                        cancelledImages[i] = imageInfo[i].cancelled;
+                        return cancelledImages[i] ? null : poolOutputs[i];
+                    }
                     if(isCancelled(i)){
                         cancelledImages[i] = true;
                         announce(i, null, {computeMs: 0, fragments: 0, cancelled: true});
@@ -3155,9 +3161,10 @@
                 // pool drains grew memory without bound (measured: 668 MB for
                 // 40 queued 4 MPx batches, against 65 MB one at a time).
                 var makeOutputs = function(){
-                    return meta.map(function(m){
+                    poolOutputs = meta.map(function(m){
                         return new Uint8ClampedArray(m.pixelCount * m.outChannels);
                     });
+                    return poolOutputs;
                 };
 
                 return pool.run(tasks, meta, makeOutputs, signature, payload, flags, announce, ids, isCancelled)
@@ -3172,12 +3179,9 @@
                                 cancelled: res.cancelled || [],
                                 workersUsed: res.workersUsed, tasks: tasks.length};
                     });
-            }).catch(function(){
-                // Anything at all goes wrong with the pool — no worker_threads,
-                // a spawn failure, a worker crash — and we still owe the caller
-                // correct pixels.
+            }).catch(function(error){
                 _pool.release(pool);
-                return runSequential();
+                return _noWorkers(self, opts, runSequential, error);
             }).then(settled, settledErr);
             };
 
@@ -4941,7 +4945,7 @@
         };
 
         intent2String(intent){
-            return ['perceptual', 'relative' ,'saturation' ,'relative'][intent] || ('unknown ' + intent);
+            return ['perceptual', 'relative' ,'saturation' ,'absolute'][intent] || ('unknown ' + intent);
         };
 
         chainInfo(){
@@ -9685,8 +9689,8 @@
      *
      * `requireWorkers: true` is for callers who would genuinely rather fail.
      */
-    function _noWorkers(transform, opts, runSequential){
-        var why = _pool.unavailableReason();
+    function _noWorkers(transform, opts, runSequential, error){
+        var why = error ? String(error.message || error) : _pool.unavailableReason();
         if(opts && opts.requireWorkers === true){
             return Promise.reject(new Error(
                 'jsColorEngine: transformImages was called with requireWorkers:true ' +

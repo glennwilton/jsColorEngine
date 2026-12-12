@@ -1,0 +1,47 @@
+==========================================================================
+ lcms2 2180 — content x cache x size sweep (MPx/s, median of 5)
+==========================================================================
+ adjacency = % of pixels equal to the previous one, i.e. what the
+ one-pixel cache inside cmsDoTransform can hit.
+
+
+ RGB  -> RGB  (matrix)   
+   content   adj%              16K       64K     1024K    10240K 
+   --------  -----  cache --------- --------- --------- --------- 
+   noise       0.0  on        154.5     153.3     154.5     155.9 
+                    off       155.4     155.1     152.5     154.0 
+
+ RGB  -> Lab             
+   content   adj%              16K       64K     1024K    10240K 
+   --------  -----  cache --------- --------- --------- --------- 
+   noise       0.0  on         65.1      52.8      52.4      52.5 
+                    off        70.2      55.3      54.9      55.1 
+
+ RGB  -> CMYK            
+   content   adj%              16K       64K     1024K    10240K 
+   --------  -----  cache --------- --------- --------- --------- 
+   noise       0.0  on         59.2      49.3      48.8      48.6 
+                    off        64.3      50.4      50.0      49.9 
+
+ CMYK -> RGB             
+   content   adj%              16K       64K     1024K    10240K 
+   --------  -----  cache --------- --------- --------- --------- 
+   noise       0.0  on         33.3      33.0      33.1      32.5 
+                    off        34.6      34.2      34.1      33.8 
+
+ CMYK -> CMYK            
+   content   adj%              16K       64K     1024K    10240K 
+   --------  -----  cache --------- --------- --------- --------- 
+   noise       0.0  on         28.8      28.1      27.9      27.8 
+                    off        29.5      29.0      29.3      29.4 
+
+ RGB  -> RGB  (softproof)
+   content   adj%              16K       64K     1024K    10240K 
+   --------  -----  cache --------- --------- --------- --------- 
+   noise       0.0  on         51.0      52.3      52.7      52.3 
+                    off        63.6      55.4      56.1      54.4 
+
+ Read it: where 'on' and 'off' agree, the cache is not engaging and the
+ figure is the transform's real throughput. Where they diverge, the gap
+ is the memo cache reacting to repetition in the input.
+

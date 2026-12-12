@@ -176,6 +176,26 @@ class Profile {
     // ========================================================================
 
     constructor(dataOrUrl, afterLoad) {
+        /**
+         * @deprecated Typo kept for backwards compatibility — prefer
+         *             `virtualProfileUsesD50AdaptedPrimaries`. Both
+         *             names are read by `createVirtualProfile` (the
+         *             corrected one wins if both are set), so old and
+         *             new code both work.
+         */
+        this.virutalProfileUsesD50AdaptedPrimaries = true;
+        this.virtualProfileUsesD50AdaptedPrimaries = true;
+
+        if (dataOrUrl) this.load(dataOrUrl, afterLoad);
+        else this._resetProfile();
+    }
+
+    // Each load owns its tables and identity. Keep caller configuration above.
+    _resetProfile() {
+        this._decodedHash = false;
+        this.colorSpace = undefined;
+        this.deviceLinkInputChannels = undefined;
+        this.info = undefined;
         this.loaded = false;
         this.loadError = false;
         this.type = 0;
@@ -198,16 +218,6 @@ class Profile {
         this.blackPoint = null;
         this.luminance = null;
         this.chromaticAdaptation = null;
-
-        /**
-         * @deprecated Typo kept for backwards compatibility — prefer
-         *             `virtualProfileUsesD50AdaptedPrimaries`. Both
-         *             names are read by `createVirtualProfile` (the
-         *             corrected one wins if both are set), so old and
-         *             new code both work.
-         */
-        this.virutalProfileUsesD50AdaptedPrimaries = true;
-        this.virtualProfileUsesD50AdaptedPrimaries = true;
 
         /**
          * @deprecated Typo kept for backwards compatibility — prefer
@@ -274,10 +284,6 @@ class Profile {
             Ya: 1,
             Za: 1
         };
-
-        if (dataOrUrl) {
-            this.load(dataOrUrl, afterLoad);
-        }
     };
 
     // ========================================================================
@@ -322,14 +328,13 @@ class Profile {
      * @param {function(Profile):void} [afterLoad]  Completion callback.
      */
     load(dataOrUrl, afterLoad) {
-        this.loaded = false;
-        this.loadError = false;
         if (dataOrUrl instanceof ArrayBuffer) {
             dataOrUrl = new Uint8Array(dataOrUrl);
         }
         if (Object.prototype.toString.call(dataOrUrl) === '[object Uint8Array]') {
             this.loadBinary(dataOrUrl, afterLoad);
         } else if (typeof dataOrUrl !== 'string') {
+            this._resetProfile();
             this.loadError = true;
             this.lastError = {err: 122, text: 'Profile.load expects a Uint8Array, an ArrayBuffer or a string'};
             if(typeof afterLoad === 'function'){
@@ -360,6 +365,7 @@ class Profile {
      *        ICC payload).
      */
     loadBinary(binary, afterLoad, searchForProfile) {
+        this._resetProfile();
         this.loaded = this.readICCProfile(binary, searchForProfile);
         this.loadError = !this.loaded;
         if(this.loaded){
@@ -381,6 +387,7 @@ class Profile {
      * @param {function(Profile):void} [afterLoad]
      */
     loadFile(filename, afterLoad) {
+        this._resetProfile();
         if(filename.substring(0, 5).toLowerCase() === 'file:'){
             filename = filename.substring(5, filename.length);
         }
@@ -409,6 +416,7 @@ class Profile {
      * @param {function(Profile):void} [afterLoad]
      */
     loadBase64(base64, afterLoad) {
+        this._resetProfile();
         if(base64.substring(0, 5).toLowerCase() === 'data:'){
             base64 = base64.substring(5, base64.length);
         }
@@ -431,6 +439,7 @@ class Profile {
      * @param {function(Profile):void} [afterLoad]
      */
     loadURL(url, afterLoad) {
+        this._resetProfile();
         var _this = this;
 
         if(isInNode()){
@@ -467,6 +476,7 @@ class Profile {
      * @param {function(Profile):void} [afterLoad]
      */
     loadVirtualProfile(name, afterLoad) {
+        this._resetProfile();
         this.virtualName = (name.substring(0, 1) === '*') ? name : ('*' + name);
         if(name.substring(0, 1) === '*'){
             name = name.substring(1, name.length);

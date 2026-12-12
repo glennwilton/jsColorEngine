@@ -87,7 +87,11 @@ await t.transformImages(images, { multicore: true, requireWorkers: true });
 If workers are unavailable and you asked for them, jsCE **warns once** with the
 reason and runs sequentially — identical bytes, callbacks still firing. Pass
 `requireWorkers: true` if you would rather that were an error. `workersUsed` in
-the result always tells you what actually happened.
+the result is zero on sequential fallback. If a worker fails mid-batch,
+completed images retain their buffers and only unfinished images are
+retried. Each image triggers at most one callback. With `requireWorkers: true`,
+startup and execution failures reject the batch, even if some callbacks
+have already fired.
 
 It is **not one image split across N threads.** Every image is fragmented,
 the fragments go into one queue, and workers pull from it — so a batch of

@@ -149,6 +149,38 @@ function v4LutProfile() {
     ]));
 }
 
+describe('reusing a Profile', () => {
+    test.each([['RGB LUT', v4LutProfile()], ['CMYK', fs.readFileSync(GRACOL)], ['virtual', '*sRGB']])(
+        '%s to Adobe RGB clears old tables and identity', (_, source) => {
+            const p = new Profile(source);
+            expect(p.loaded).toBe(true);
+            p.load('file:' + ADOBE);
+            expect(p.loaded).toBe(true);
+            expect(p.binaryHash).toBe(false);
+            expect(p.virtualName).toBe(false);
+            expect(p.A2B.concat(p.B2A)).toEqual(Array(6).fill(null));
+            const t = new Transform({dataFormat: 'int8'});
+            t.create(p, '*sRGB', eIntent.relative);
+            expect(t.transform([120, 80, 20])).toEqual([133, 79, 2]);
+        });
+
+    test('direct loaders reset failed loads and retain caller settings', () => {
+        const p = new Profile(fs.readFileSync(GRACOL));
+        p.virtualProfileUsesD50AdaptedPrimaries = false;
+        p.loadVirtualProfile('*sRGB');
+        expect(p.profileFingerprint).toBe(false);
+        expect(p.binaryHash).toBe(false);
+        expect(p.virtualProfileUsesD50AdaptedPrimaries).toBe(false);
+        p.loadFile(ADOBE + '.missing');
+        expect(p.loadError).toBe(true);
+        expect(p.virtualName).toBe(false);
+        p.loadBase64(fs.readFileSync(ADOBE, 'base64'));
+        expect(p.loaded).toBe(true);
+        expect(p.loadError).toBe(false);
+        expect(p.lastError.err).toBe(0);
+    });
+});
+
 function mft1Tag(inputChannels, outputChannels, grid, cells) {
     const out = [];
     enc.chars(out, 'mft1', 4);

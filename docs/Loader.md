@@ -14,7 +14,7 @@
 
 A small **optional** convenience class for managing a collection of
 [`Profile`](./Profile.md)s — a simple registry that lets you queue
-profiles up by key, optionally preload them in parallel, and then look
+profiles up by key, optionally preload them in order, and then look
 them up by key later.
 
 > [!NOTE]
@@ -45,7 +45,7 @@ Register a profile with the loader.
 
 ### `await loader.loadAll()`
 
-Load every profile registered with `preload: true` (in parallel).
+Load every profile registered with `preload: true` in registration order.
 Resolves once they've all finished. Profiles registered with
 `preload: false` are not touched here — they remain lazy.
 
@@ -55,9 +55,8 @@ Return the `Profile` registered under `key`. If the profile is already
 loaded, returns immediately. Otherwise loads it on demand and caches the
 result.
 
-Always check `profile.loaded` afterwards — a load can fail (network
-error, bad file, unknown virtual name) and `get()` will still return
-the `Profile` instance with `loaded === false` and `lastError` set.
+The promise rejects if the key is unknown or the profile fails to load.
+Use `try/catch` to handle a missing file or an unsupported virtual name.
 
 ### `loader.findByKey(key)`
 
@@ -88,14 +87,12 @@ const { Loader, Transform, eIntent, color } = require('jscolorengine');
     const labProfile  = await loader.get('Lab');
     const cmykProfile = await loader.get('CMYK');   // loaded on demand here
 
-    if (labProfile.loaded && cmykProfile.loaded) {
-        const t = new Transform();
-        t.create(labProfile, cmykProfile, eIntent.perceptual);
+    const t = new Transform();
+    t.create(labProfile, cmykProfile, eIntent.perceptual);
 
-        const lab  = color.Lab(80.1, -22.3, 35.1);
-        const cmyk = t.transform(lab);
+    const lab  = color.Lab(80.1, -22.3, 35.1);
+    const cmyk = t.transform(lab);
 
-        console.log(`CMYK: ${cmyk.C}, ${cmyk.M}, ${cmyk.Y}, ${cmyk.K}`);
-    }
-})();
+    console.log(`CMYK: ${cmyk.C}, ${cmyk.M}, ${cmyk.Y}, ${cmyk.K}`);
+})().catch(console.error);
 ```

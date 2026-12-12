@@ -20,7 +20,7 @@
  *
  *  This class is a lightweight registry on top of `Profile`. Use it when
  *  you want to declare a handful of profiles up-front, optionally
- *  preload them in parallel, and then look them up by a string key.
+ *  preload them in order, and then look them up by a string key.
  *
  *  You DO NOT need `Loader` to use the engine — every transform path in
  *  jsColorEngine takes raw `Profile` instances. Loader is just sugar

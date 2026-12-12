@@ -111,8 +111,11 @@ const { Profile, Transform, eIntent, color } = require('jscolorengine');
 
 If `dataOrUrl` is provided, the constructor calls `load()` for you. If
 omitted, you can call `load()` (or any of the more specific loaders)
-later. The constructor itself never does I/O — async loaders return
-without waiting.
+later. File loads are synchronous. URL loads return before the fetch finishes.
+
+Reusing a Profile clears its previous tables, metadata and identity on each
+load. Wait for one load to finish before starting another on the same object.
+Use separate instances when you need both profiles at once.
 
 ### `profile.load(dataOrUrl, afterLoad?)`
 
@@ -128,7 +131,7 @@ from the prefix of the string:
 | `'*sRGB'` etc. | Virtual profile name (case-insensitive) |
 
 `afterLoad` is an optional callback `(profile) => {}` invoked when
-loading finishes. For URL / file loads it fires asynchronously. Inspect
+loading finishes. It fires asynchronously for URL loads only. Inspect
 `profile.loaded` and `profile.lastError` to tell success from failure.
 A truncated file, an unreadable LUT tag or a decode error is a failed
 load, not a throw. Up to three bytes short of the declared size is

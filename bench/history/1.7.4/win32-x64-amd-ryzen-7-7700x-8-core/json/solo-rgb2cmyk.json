@@ -1,0 +1,49 @@
+{
+  "tool": "harness/solo_photo/solo.js",
+  "generated": "2026-12-12T03:43:47.681Z",
+  "node": "v24.16.0",
+  "platform": "win32 x64",
+  "meta": {
+    "jsce": "1.7.4"
+  },
+  "tables": [
+    {
+      "id": "solo.rgb2cmyk",
+      "title": "Solo control bench — one image, one engine, one process (rgb2cmyk)",
+      "units": "MPx/s",
+      "meta": {
+        "image": "jacek-dylag-559115_STRAWBERRIES-unsplash",
+        "workflow": "rgb2cmyk",
+        "pixels": 1000000,
+        "warmupMs": 3000,
+        "samples": 7
+      },
+      "columns": [
+        "engine",
+        "medianMpxs",
+        "spreadPct",
+        "processes"
+      ],
+      "rows": [
+        {
+          "engine": "int",
+          "medianMpxs": 47.5,
+          "spreadPct": 2.8,
+          "processes": 5
+        },
+        {
+          "engine": "scalar",
+          "medianMpxs": 67.3,
+          "spreadPct": 1,
+          "processes": 5
+        },
+        {
+          "engine": "simd",
+          "medianMpxs": 107,
+          "spreadPct": 5.1,
+          "processes": 5
+        }
+      ]
+    }
+  ]
+}

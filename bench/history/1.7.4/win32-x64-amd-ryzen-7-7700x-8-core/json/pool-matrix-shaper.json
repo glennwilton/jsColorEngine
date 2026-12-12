@@ -1,0 +1,247 @@
+{
+  "tool": "harness/matrix_shaper_kernel/multicore.js",
+  "generated": "2026-12-12T03:37:12.919Z",
+  "node": "v24.16.0",
+  "platform": "win32 x64",
+  "meta": {
+    "jsce": "1.7.4"
+  },
+  "tables": [
+    {
+      "id": "pool.matrixShaper.noise",
+      "title": "Matrix-shaper kernel vs CLUT in the worker pool — noise",
+      "units": "MPx/s",
+      "meta": {
+        "content": "noise",
+        "pair": [
+          "*prophoto",
+          "*sRGB"
+        ],
+        "pixels": 4000000,
+        "runs": 5,
+        "sequentialClutMpxs": 97.9,
+        "sequentialKernelMpxs": 312.3,
+        "maxKernelVsClutLsb": 28
+      },
+      "columns": [
+        "workers",
+        "clutMpxs",
+        "clutSpeedup",
+        "clutEffPct",
+        "kernelMpxs",
+        "kernelSpeedup",
+        "kernelEffPct",
+        "kernelOverClut",
+        "exact"
+      ],
+      "rows": [
+        {
+          "workers": 1,
+          "clutMpxs": 89.5,
+          "clutSpeedup": 0.91,
+          "clutEffPct": 91,
+          "kernelMpxs": 261.1,
+          "kernelSpeedup": 0.84,
+          "kernelEffPct": 84,
+          "kernelOverClut": 2.92,
+          "exact": true
+        },
+        {
+          "workers": 2,
+          "clutMpxs": 180.3,
+          "clutSpeedup": 1.84,
+          "clutEffPct": 92,
+          "kernelMpxs": 494.8,
+          "kernelSpeedup": 1.58,
+          "kernelEffPct": 79,
+          "kernelOverClut": 2.74,
+          "exact": true
+        },
+        {
+          "workers": 3,
+          "clutMpxs": 262.8,
+          "clutSpeedup": 2.68,
+          "clutEffPct": 89,
+          "kernelMpxs": 691.5,
+          "kernelSpeedup": 2.21,
+          "kernelEffPct": 74,
+          "kernelOverClut": 2.63,
+          "exact": true
+        },
+        {
+          "workers": 4,
+          "clutMpxs": 330,
+          "clutSpeedup": 3.37,
+          "clutEffPct": 84,
+          "kernelMpxs": 879.4,
+          "kernelSpeedup": 2.82,
+          "kernelEffPct": 70,
+          "kernelOverClut": 2.66,
+          "exact": true
+        },
+        {
+          "workers": 5,
+          "clutMpxs": 406.5,
+          "clutSpeedup": 4.15,
+          "clutEffPct": 83,
+          "kernelMpxs": 973.4,
+          "kernelSpeedup": 3.12,
+          "kernelEffPct": 62,
+          "kernelOverClut": 2.39,
+          "exact": true
+        },
+        {
+          "workers": 6,
+          "clutMpxs": 462.6,
+          "clutSpeedup": 4.72,
+          "clutEffPct": 79,
+          "kernelMpxs": 1074.7,
+          "kernelSpeedup": 3.44,
+          "kernelEffPct": 57,
+          "kernelOverClut": 2.32,
+          "exact": true
+        },
+        {
+          "workers": 7,
+          "clutMpxs": 484.1,
+          "clutSpeedup": 4.94,
+          "clutEffPct": 71,
+          "kernelMpxs": 1124.7,
+          "kernelSpeedup": 3.6,
+          "kernelEffPct": 51,
+          "kernelOverClut": 2.32,
+          "exact": true
+        },
+        {
+          "workers": 8,
+          "clutMpxs": 506,
+          "clutSpeedup": 5.17,
+          "clutEffPct": 65,
+          "kernelMpxs": 1031.5,
+          "kernelSpeedup": 3.3,
+          "kernelEffPct": 41,
+          "kernelOverClut": 2.04,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "pool.matrixShaper.photo",
+      "title": "Matrix-shaper kernel vs CLUT in the worker pool — photo",
+      "units": "MPx/s",
+      "meta": {
+        "content": "photo",
+        "pair": [
+          "*prophoto",
+          "*sRGB"
+        ],
+        "pixels": 4000000,
+        "runs": 5,
+        "sequentialClutMpxs": 112.8,
+        "sequentialKernelMpxs": 310.3,
+        "maxKernelVsClutLsb": 25
+      },
+      "columns": [
+        "workers",
+        "clutMpxs",
+        "clutSpeedup",
+        "clutEffPct",
+        "kernelMpxs",
+        "kernelSpeedup",
+        "kernelEffPct",
+        "kernelOverClut",
+        "exact"
+      ],
+      "rows": [
+        {
+          "workers": 1,
+          "clutMpxs": 104.8,
+          "clutSpeedup": 0.93,
+          "clutEffPct": 93,
+          "kernelMpxs": 271.9,
+          "kernelSpeedup": 0.88,
+          "kernelEffPct": 88,
+          "kernelOverClut": 2.59,
+          "exact": true
+        },
+        {
+          "workers": 2,
+          "clutMpxs": 205,
+          "clutSpeedup": 1.82,
+          "clutEffPct": 91,
+          "kernelMpxs": 510,
+          "kernelSpeedup": 1.64,
+          "kernelEffPct": 82,
+          "kernelOverClut": 2.49,
+          "exact": true
+        },
+        {
+          "workers": 3,
+          "clutMpxs": 298.7,
+          "clutSpeedup": 2.65,
+          "clutEffPct": 88,
+          "kernelMpxs": 700.7,
+          "kernelSpeedup": 2.26,
+          "kernelEffPct": 75,
+          "kernelOverClut": 2.35,
+          "exact": true
+        },
+        {
+          "workers": 4,
+          "clutMpxs": 383.1,
+          "clutSpeedup": 3.4,
+          "clutEffPct": 85,
+          "kernelMpxs": 789.5,
+          "kernelSpeedup": 2.54,
+          "kernelEffPct": 64,
+          "kernelOverClut": 2.06,
+          "exact": true
+        },
+        {
+          "workers": 5,
+          "clutMpxs": 451.5,
+          "clutSpeedup": 4,
+          "clutEffPct": 80,
+          "kernelMpxs": 974.6,
+          "kernelSpeedup": 3.14,
+          "kernelEffPct": 63,
+          "kernelOverClut": 2.16,
+          "exact": true
+        },
+        {
+          "workers": 6,
+          "clutMpxs": 519.1,
+          "clutSpeedup": 4.6,
+          "clutEffPct": 77,
+          "kernelMpxs": 1120.7,
+          "kernelSpeedup": 3.61,
+          "kernelEffPct": 60,
+          "kernelOverClut": 2.16,
+          "exact": true
+        },
+        {
+          "workers": 7,
+          "clutMpxs": 523.2,
+          "clutSpeedup": 4.64,
+          "clutEffPct": 66,
+          "kernelMpxs": 918.3,
+          "kernelSpeedup": 2.96,
+          "kernelEffPct": 42,
+          "kernelOverClut": 1.76,
+          "exact": true
+        },
+        {
+          "workers": 8,
+          "clutMpxs": 592.4,
+          "clutSpeedup": 5.25,
+          "clutEffPct": 66,
+          "kernelMpxs": 1156.6,
+          "kernelSpeedup": 3.73,
+          "kernelEffPct": 47,
+          "kernelOverClut": 1.95,
+          "exact": true
+        }
+      ]
+    }
+  ]
+}

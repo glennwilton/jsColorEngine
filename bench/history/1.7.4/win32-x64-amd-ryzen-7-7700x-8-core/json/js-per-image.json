@@ -1,0 +1,485 @@
+{
+  "tool": "run.js",
+  "generated": "2026-12-12T03:31:44.698Z",
+  "node": "v24.16.0",
+  "platform": "win32 x64",
+  "meta": {
+    "jsce": "1.7.4"
+  },
+  "tables": [
+    {
+      "id": "js.perimage.rgb-rgb-matrix.1024k",
+      "title": "RGB -> RGB  (matrix) — jsCE vs lcms-wasm, 1024K px, per image",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "image:annie-spratt-askpr0s66Rg-unsplash-PHOTO_",
+          "adjPct": 10.3,
+          "distinct": 6429,
+          "coverX": 0.18,
+          "jsceInt": 53.9,
+          "jsceSimd": 114.5,
+          "lcmsWasm": 65.1,
+          "lcmsWasmNoCache": 65.8,
+          "ratioVsLcms": 1.76
+        },
+        {
+          "content": "image:jacek-dylag-559115_STRAWBERRIES-unsplash",
+          "adjPct": 16.1,
+          "distinct": 152752,
+          "coverX": 4.25,
+          "jsceInt": 52.4,
+          "jsceSimd": 105.8,
+          "lcmsWasm": 65.7,
+          "lcmsWasmNoCache": 65.2,
+          "ratioVsLcms": 1.61
+        },
+        {
+          "content": "image:library-of-congress-tqpsi_BPfC_ILLUSTRAT",
+          "adjPct": 42,
+          "distinct": 71661,
+          "coverX": 1.99,
+          "jsceInt": 54.5,
+          "jsceSimd": 135.6,
+          "lcmsWasm": 66.2,
+          "lcmsWasmNoCache": 66.3,
+          "ratioVsLcms": 2.05
+        },
+        {
+          "content": "image:melanie-kreutz-hMMc7mvb34A-unsplash_SUNF",
+          "adjPct": 14.6,
+          "distinct": 116552,
+          "coverX": 3.24,
+          "jsceInt": 52,
+          "jsceSimd": 105.7,
+          "lcmsWasm": 66,
+          "lcmsWasmNoCache": 64.9,
+          "ratioVsLcms": 1.6
+        },
+        {
+          "content": "image:rod-long-4dcsLxQxSHY-unsplash_BEACH",
+          "adjPct": 6.9,
+          "distinct": 229716,
+          "coverX": 6.39,
+          "jsceInt": 51.1,
+          "jsceSimd": 103.9,
+          "lcmsWasm": 65.1,
+          "lcmsWasmNoCache": 65.2,
+          "ratioVsLcms": 1.6
+        }
+      ]
+    },
+    {
+      "id": "js.perimage.rgb-lab.1024k",
+      "title": "RGB -> Lab — jsCE vs lcms-wasm, 1024K px, per image",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "image:annie-spratt-askpr0s66Rg-unsplash-PHOTO_",
+          "adjPct": 10.3,
+          "distinct": 6429,
+          "coverX": 0.18,
+          "jsceInt": 52.3,
+          "jsceSimd": 115,
+          "lcmsWasm": 34,
+          "lcmsWasmNoCache": 41.3,
+          "ratioVsLcms": 3.38
+        },
+        {
+          "content": "image:jacek-dylag-559115_STRAWBERRIES-unsplash",
+          "adjPct": 16.1,
+          "distinct": 152752,
+          "coverX": 4.25,
+          "jsceInt": 52.1,
+          "jsceSimd": 106.2,
+          "lcmsWasm": 34.3,
+          "lcmsWasmNoCache": 39.8,
+          "ratioVsLcms": 3.09
+        },
+        {
+          "content": "image:library-of-congress-tqpsi_BPfC_ILLUSTRAT",
+          "adjPct": 42,
+          "distinct": 71661,
+          "coverX": 1.99,
+          "jsceInt": 55,
+          "jsceSimd": 137.4,
+          "lcmsWasm": 40.1,
+          "lcmsWasmNoCache": 42.5,
+          "ratioVsLcms": 3.42
+        },
+        {
+          "content": "image:melanie-kreutz-hMMc7mvb34A-unsplash_SUNF",
+          "adjPct": 14.6,
+          "distinct": 116552,
+          "coverX": 3.24,
+          "jsceInt": 52.3,
+          "jsceSimd": 106.7,
+          "lcmsWasm": 32.5,
+          "lcmsWasmNoCache": 39.6,
+          "ratioVsLcms": 3.29
+        },
+        {
+          "content": "image:rod-long-4dcsLxQxSHY-unsplash_BEACH",
+          "adjPct": 6.9,
+          "distinct": 229716,
+          "coverX": 6.39,
+          "jsceInt": 50.9,
+          "jsceSimd": 103.1,
+          "lcmsWasm": 31.7,
+          "lcmsWasmNoCache": 39,
+          "ratioVsLcms": 3.25
+        }
+      ]
+    },
+    {
+      "id": "js.perimage.rgb-cmyk.1024k",
+      "title": "RGB -> CMYK — jsCE vs lcms-wasm, 1024K px, per image",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "image:annie-spratt-askpr0s66Rg-unsplash-PHOTO_",
+          "adjPct": 10.3,
+          "distinct": 6429,
+          "coverX": 0.18,
+          "jsceInt": 46.6,
+          "jsceSimd": 114.5,
+          "lcmsWasm": 35,
+          "lcmsWasmNoCache": 38.8,
+          "ratioVsLcms": 3.27
+        },
+        {
+          "content": "image:jacek-dylag-559115_STRAWBERRIES-unsplash",
+          "adjPct": 16.1,
+          "distinct": 152752,
+          "coverX": 4.25,
+          "jsceInt": 45.5,
+          "jsceSimd": 107.4,
+          "lcmsWasm": 33.6,
+          "lcmsWasmNoCache": 37.4,
+          "ratioVsLcms": 3.2
+        },
+        {
+          "content": "image:library-of-congress-tqpsi_BPfC_ILLUSTRAT",
+          "adjPct": 42,
+          "distinct": 71661,
+          "coverX": 1.99,
+          "jsceInt": 48.3,
+          "jsceSimd": 138.2,
+          "lcmsWasm": 39.5,
+          "lcmsWasmNoCache": 40.3,
+          "ratioVsLcms": 3.5
+        },
+        {
+          "content": "image:melanie-kreutz-hMMc7mvb34A-unsplash_SUNF",
+          "adjPct": 14.6,
+          "distinct": 116552,
+          "coverX": 3.24,
+          "jsceInt": 46.1,
+          "jsceSimd": 93.6,
+          "lcmsWasm": 32.5,
+          "lcmsWasmNoCache": 38.4,
+          "ratioVsLcms": 2.88
+        },
+        {
+          "content": "image:rod-long-4dcsLxQxSHY-unsplash_BEACH",
+          "adjPct": 6.9,
+          "distinct": 229716,
+          "coverX": 6.39,
+          "jsceInt": 45.8,
+          "jsceSimd": 106.2,
+          "lcmsWasm": 31.4,
+          "lcmsWasmNoCache": 37.7,
+          "ratioVsLcms": 3.38
+        }
+      ]
+    },
+    {
+      "id": "js.perimage.cmyk-rgb.1024k",
+      "title": "CMYK -> RGB — jsCE vs lcms-wasm, 1024K px, per image",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "17x17x17x17",
+        "clutCells": 83521
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "image:annie-spratt-askpr0s66Rg-unsplash-PHOTO_",
+          "adjPct": 10.3,
+          "distinct": 6332,
+          "coverX": 0.08,
+          "jsceInt": 35.3,
+          "jsceSimd": 81.7,
+          "lcmsWasm": 25.1,
+          "lcmsWasmNoCache": 24,
+          "ratioVsLcms": 3.25
+        },
+        {
+          "content": "image:jacek-dylag-559115_STRAWBERRIES-unsplash",
+          "adjPct": 17.6,
+          "distinct": 103888,
+          "coverX": 1.24,
+          "jsceInt": 35.4,
+          "jsceSimd": 80.3,
+          "lcmsWasm": 24.8,
+          "lcmsWasmNoCache": 23.8,
+          "ratioVsLcms": 3.24
+        },
+        {
+          "content": "image:library-of-congress-tqpsi_BPfC_ILLUSTRAT",
+          "adjPct": 42.2,
+          "distinct": 67211,
+          "coverX": 0.8,
+          "jsceInt": 36.2,
+          "jsceSimd": 105.1,
+          "lcmsWasm": 31.2,
+          "lcmsWasmNoCache": 24.2,
+          "ratioVsLcms": 3.37
+        },
+        {
+          "content": "image:melanie-kreutz-hMMc7mvb34A-unsplash_SUNF",
+          "adjPct": 15.6,
+          "distinct": 86185,
+          "coverX": 1.03,
+          "jsceInt": 36.3,
+          "jsceSimd": 83,
+          "lcmsWasm": 25.2,
+          "lcmsWasmNoCache": 24.1,
+          "ratioVsLcms": 3.3
+        },
+        {
+          "content": "image:rod-long-4dcsLxQxSHY-unsplash_BEACH",
+          "adjPct": 7.1,
+          "distinct": 201835,
+          "coverX": 2.42,
+          "jsceInt": 35.3,
+          "jsceSimd": 78.7,
+          "lcmsWasm": 23.9,
+          "lcmsWasmNoCache": 23.5,
+          "ratioVsLcms": 3.3
+        }
+      ]
+    },
+    {
+      "id": "js.perimage.cmyk-cmyk.1024k",
+      "title": "CMYK -> CMYK — jsCE vs lcms-wasm, 1024K px, per image",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "17x17x17x17",
+        "clutCells": 83521
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "image:annie-spratt-askpr0s66Rg-unsplash-PHOTO_",
+          "adjPct": 10.3,
+          "distinct": 6332,
+          "coverX": 0.08,
+          "jsceInt": 30.3,
+          "jsceSimd": 76.2,
+          "lcmsWasm": 22.1,
+          "lcmsWasmNoCache": 23.4,
+          "ratioVsLcms": 3.45
+        },
+        {
+          "content": "image:jacek-dylag-559115_STRAWBERRIES-unsplash",
+          "adjPct": 17.6,
+          "distinct": 103888,
+          "coverX": 1.24,
+          "jsceInt": 31.2,
+          "jsceSimd": 80.9,
+          "lcmsWasm": 22.7,
+          "lcmsWasmNoCache": 22.9,
+          "ratioVsLcms": 3.57
+        },
+        {
+          "content": "image:library-of-congress-tqpsi_BPfC_ILLUSTRAT",
+          "adjPct": 42.2,
+          "distinct": 67211,
+          "coverX": 0.8,
+          "jsceInt": 30.7,
+          "jsceSimd": 104.8,
+          "lcmsWasm": 29,
+          "lcmsWasmNoCache": 23.7,
+          "ratioVsLcms": 3.62
+        },
+        {
+          "content": "image:melanie-kreutz-hMMc7mvb34A-unsplash_SUNF",
+          "adjPct": 15.6,
+          "distinct": 86185,
+          "coverX": 1.03,
+          "jsceInt": 31.2,
+          "jsceSimd": 82.9,
+          "lcmsWasm": 22.9,
+          "lcmsWasmNoCache": 23.4,
+          "ratioVsLcms": 3.62
+        },
+        {
+          "content": "image:rod-long-4dcsLxQxSHY-unsplash_BEACH",
+          "adjPct": 7.1,
+          "distinct": 201835,
+          "coverX": 2.42,
+          "jsceInt": 30.4,
+          "jsceSimd": 78.4,
+          "lcmsWasm": 21.2,
+          "lcmsWasmNoCache": 23,
+          "ratioVsLcms": 3.69
+        }
+      ]
+    },
+    {
+      "id": "js.perimage.rgb-rgb-softproof.1024k",
+      "title": "RGB -> RGB  (softproof) — jsCE vs lcms-wasm, 1024K px, per image",
+      "units": "MPx/s",
+      "meta": {
+        "pixels": 1048576,
+        "medianOf": 5,
+        "clut": "33x33x33",
+        "clutCells": 35937
+      },
+      "columns": [
+        "content",
+        "adjPct",
+        "distinct",
+        "coverX",
+        "jsceInt",
+        "jsceSimd",
+        "lcmsWasm",
+        "lcmsWasmNoCache",
+        "ratioVsLcms"
+      ],
+      "rows": [
+        {
+          "content": "image:annie-spratt-askpr0s66Rg-unsplash-PHOTO_",
+          "adjPct": 10.3,
+          "distinct": 6429,
+          "coverX": 0.18,
+          "jsceInt": 53,
+          "jsceSimd": 112.1,
+          "lcmsWasm": 34,
+          "lcmsWasmNoCache": 38.2,
+          "ratioVsLcms": 3.29
+        },
+        {
+          "content": "image:jacek-dylag-559115_STRAWBERRIES-unsplash",
+          "adjPct": 16.1,
+          "distinct": 152752,
+          "coverX": 4.25,
+          "jsceInt": 51.8,
+          "jsceSimd": 105.7,
+          "lcmsWasm": 33.6,
+          "lcmsWasmNoCache": 36.9,
+          "ratioVsLcms": 3.15
+        },
+        {
+          "content": "image:library-of-congress-tqpsi_BPfC_ILLUSTRAT",
+          "adjPct": 42,
+          "distinct": 71661,
+          "coverX": 1.99,
+          "jsceInt": 54.2,
+          "jsceSimd": 137.2,
+          "lcmsWasm": 40.4,
+          "lcmsWasmNoCache": 41.3,
+          "ratioVsLcms": 3.39
+        },
+        {
+          "content": "image:melanie-kreutz-hMMc7mvb34A-unsplash_SUNF",
+          "adjPct": 14.6,
+          "distinct": 116552,
+          "coverX": 3.24,
+          "jsceInt": 52.1,
+          "jsceSimd": 107.6,
+          "lcmsWasm": 33.3,
+          "lcmsWasmNoCache": 35.8,
+          "ratioVsLcms": 3.24
+        },
+        {
+          "content": "image:rod-long-4dcsLxQxSHY-unsplash_BEACH",
+          "adjPct": 6.9,
+          "distinct": 229716,
+          "coverX": 6.39,
+          "jsceInt": 50.9,
+          "jsceSimd": 103.9,
+          "lcmsWasm": 31.8,
+          "lcmsWasmNoCache": 37.9,
+          "ratioVsLcms": 3.26
+        }
+      ]
+    }
+  ]
+}
